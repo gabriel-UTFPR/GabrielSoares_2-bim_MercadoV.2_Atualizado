@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    
+    <script src="../../compartilhado/base.js"></script>
+    <script src="../../compartilhado/tema.js"></script>
+    <script src="../../compartilhado/avatar.js"></script>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha conta - Mercado V.2</title>
+    <link rel="stylesheet" href="conta.css">
+    <link rel="stylesheet" href="../../compartilhado/tema.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho__conteudo">
+            <a class="logo" href="../loja/loja.html" aria-label="Mercado V.2 - página inicial">
+                <span class="logo__marca">Mercado</span><span class="logo__versao">V.2</span>
+            </a>
+
+            <nav class="navegacao" aria-label="Navegação da conta">
+                <a href="../loja/loja.html">Voltar à loja</a>
+                <a href="../meusPedidos/pedidos.html">Meus pedidos</a>
+                <span class="cabecalho__usuario"><span id="avatarCabecalho" class="avatar" style="--avatar-tam: 30px"></span></span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina">
+        <header class="titulo">
+            <span class="eyebrow">ÁREA DO CLIENTE</span>
+            <h1>Minha conta</h1>
+            <p>Confira e atualize seus dados cadastrais.</p>
+        </header>
+
+        <section class="foto" aria-labelledby="fotoTitulo">
+            <span id="fotoAvatar" class="avatar" style="--avatar-tam: 96px" role="img" aria-label="Sua foto de perfil"></span>
+            <div class="foto__texto">
+                <h2 id="fotoTitulo">Foto de perfil</h2>
+                <p>JPG, JPEG, PNG ou WEBP, até 5 MB. Você poderá posicionar e recortar antes de salvar.</p>
+                <div class="foto__acoes">
+                    <button type="button" id="fotoEscolher" class="botao botao--primario">Cadastrar foto</button>
+                    <button type="button" id="fotoRemover" class="botao botao--secundario" hidden>Remover foto</button>
+                    <input type="file" id="fotoArquivo" accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+                <p id="fotoMensagem" class="foto__mensagem" role="status" aria-live="polite" hidden></p>
+            </div>
+        </section>
+
+        <dialog id="fotoDialogo" class="foto-dialogo" aria-labelledby="fotoDialogoTitulo">
+            <h2 id="fotoDialogoTitulo">Ajuste sua foto</h2>
+            <p class="foto-dialogo__dica">Arraste para posicionar e use o zoom para ampliar ou reduzir.</p>
+            <canvas id="fotoCanvas" class="foto-dialogo__canvas" width="320" height="320" tabindex="0" aria-label="Área de recorte quadrada. Use as setas para mover e + ou - para o zoom."></canvas>
+            <div class="foto-dialogo__zoom">
+                <button type="button" id="fotoZoomMenos" class="botao botao--secundario" aria-label="Reduzir zoom">−</button>
+                <input type="range" id="fotoZoom" min="1" max="4" step="0.05" value="1" aria-label="Zoom">
+                <button type="button" id="fotoZoomMais" class="botao botao--secundario" aria-label="Aumentar zoom">+</button>
+            </div>
+            <div class="foto-dialogo__acoes">
+                <button type="button" id="fotoCancelar" class="botao botao--secundario">Cancelar</button>
+                <button type="button" id="fotoSalvar" class="botao botao--primario">Salvar foto</button>
+            </div>
+        </dialog>
+
+        <form id="formConta" class="form-conta" novalidate>
+            <div class="campo campo--cpf">
+                <label for="cpf">CPF</label>
+                <input id="cpf" name="cpf" type="text" readonly disabled>
+                <small>O CPF não pode ser alterado nesta tela.</small>
+            </div>
+
+            <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input id="nome" name="nome_pessoa" type="text" required maxlength="100" autocomplete="name">
+            </div>
+
+            <div class="campo">
+                <label for="nascimento">Data de nascimento</label>
+                <input id="nascimento" name="data_nascimento_pessoa" type="date" required>
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input id="email" name="email_pessoa" type="email" required maxlength="100" autocomplete="email">
+            </div>
+
+            <div class="campo campo--completo">
+                <label for="endereco">Endereço cadastral</label>
+                <input id="endereco" name="endereco_pessoa" type="text" required maxlength="150" autocomplete="street-address">
+            </div>
+
+            <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+            <div class="acoes-form">
+                <button type="reset" id="botaoDesfazer" class="botao botao--secundario">Desfazer alterações</button>
+                <button type="submit" id="botaoSalvar" class="botao botao--primario" disabled>Salvar dados</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="rodape">
+        <p>Mercado V.2 </p>
+    </footer>
+
+    <script src="conta-foto.js"></script>
+    <script src="conta.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script src="../compartilhado/base.js"></script>
+    <script src="../compartilhado/tema.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa - Mercado V.2</title>
+    <link rel="stylesheet" href="caixa.css">
+    <link rel="stylesheet" href="../compartilhado/tema.css">
+</head>
+<body class="caixa" data-sem-botao-tema>
+
+    <!-- ===================== BARRA SUPERIOR ===================== -->
+    <header class="barra">
+        <div class="barra__marca">
+            <span class="barra__logo">Mercado <b>V.2</b></span>
+            <span class="barra__titulo">CAIXA</span>
+        </div>
+        <div class="barra__info">
+            <span>Operador: <strong id="operadorNome">—</strong></span>
+            <span id="relogio" aria-label="Data e hora"></span>
+        </div>
+        <div class="barra__acoes">
+            <a id="linkMenuGerente" class="barra__botao" href="../visaoGerente/menu/menu.html" hidden>Menu do gerente</a>
+            <button type="button" id="botaoTrocarCliente" class="barra__botao" hidden>Acessar como cliente</button>
+            <button type="button" class="barra__botao" data-alternar-tema><span class="tema-icone" aria-hidden="true"></span> Tema</button>
+            <button type="button" id="botaoSair" class="barra__botao">Sair</button>
+        </div>
+    </header>
+
+    <!-- ===================== TELA DE VENDA ===================== -->
+    <main id="telaVenda" class="venda">
+
+        <section class="venda__principal" aria-label="Produtos da venda">
+            <form id="formEntrada" class="entrada" autocomplete="off">
+                <label for="campoEntrada" class="entrada__rotulo">Código de barras, nome do produto ou <code>quantidade*código</code></label>
+                <div class="entrada__linha">
+                    <input id="campoEntrada" type="text" class="entrada__campo" inputmode="text" spellcheck="false"
+                           placeholder="Ex.: 7891000100103   ·   3*7891000100103   ·   1,5*banana" aria-controls="listaBusca">
+                    <button type="submit" class="botao botao--primario">Adicionar</button>
+                </div>
+                <ul id="listaBusca" class="busca" role="listbox" aria-label="Resultados da busca" hidden></ul>
+                <p id="mensagemEntrada" class="entrada__mensagem" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="ultimo" id="ultimoItem" hidden>
+                <span class="ultimo__rotulo">Último item</span>
+                <span class="ultimo__nome" id="ultimoNome"></span>
+                <span class="ultimo__valor" id="ultimoValor"></span>
+            </div>
+
+            <div class="itens-rolagem">
+                <table class="itens" aria-label="Itens da venda">
+                    <thead>
+                        <tr>
+                            <th class="c-n">#</th>
+                            <th class="c-cod">Código</th>
+                            <th>Produto</th>
+                            <th class="c-qtd">Quantidade</th>
+                            <th class="c-un">Un.</th>
+                            <th class="c-num">Preço unit.</th>
+                            <th class="c-num">Subtotal</th>
+                            <th class="c-acao"><span class="apenas-leitor">Remover</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoItens"></tbody>
+                </table>
+                <p id="vazio" class="itens__vazio">Nenhum produto na venda. Leia o código de barras ou digite o código/nome do produto.</p>
+            </div>
+        </section>
+
+        <aside class="venda__lateral" aria-label="Resumo e ações">
+            <div class="total">
+                <span class="total__rotulo">TOTAL DA VENDA</span>
+                <output id="totalVenda" class="total__valor">R$ 0,00</output>
+                <span id="resumoQtd" class="total__itens">0 itens</span>
+            </div>
+
+            <section class="cliente" aria-labelledby="tituloCliente">
+                <h2 id="tituloCliente">Cliente</h2>
+                <div class="cliente__linha">
+                    <input id="campoCpf" type="text" inputmode="numeric" maxlength="14" placeholder="CPF (opcional)" aria-label="CPF do cliente">
+                    <button type="button" id="botaoBuscarCliente" class="botao botao--secundario">Buscar</button>
+                </div>
+                <p id="clienteNome" class="cliente__nome">Consumidor final · CPF 000.000.000-00</p>
+                <p id="clienteMensagem" class="cliente__mensagem" role="status" aria-live="polite"></p>
+                <div class="cliente__acoes">
+                    <button type="button" id="botaoConsumidorFinal" class="botao botao--secundario botao--pequeno">Consumidor final</button>
+                </div>
+            </section>
+
+            <div class="acoes">
+                <button type="button" id="botaoFinalizar" class="botao botao--grande botao--primario" disabled>Finalizar venda <kbd>F2</kbd></button>
+                <button type="button" id="botaoCancelar" class="botao botao--grande botao--perigo-claro" disabled>Cancelar venda <kbd>F4</kbd></button>
+            </div>
+            <p class="atalhos">Enter adiciona · Esc fecha janelas · <kbd>F2</kbd> finalizar · <kbd>F4</kbd> cancelar</p>
+        </aside>
+    </main>
+
+    <!-- ===================== TELA DE CONCLUSÃO ===================== -->
+    <main id="telaConclusao" class="conclusao" hidden>
+        <section class="conclusao__cartao" aria-labelledby="tituloConclusao">
+            <div class="conclusao__selo" aria-hidden="true">✔</div>
+            <h1 id="tituloConclusao">Venda concluída</h1>
+            <p class="conclusao__sub" id="conclusaoSub"></p>
+
+            <dl class="conclusao__dados">
+                <div><dt>Total</dt><dd id="conclTotal"></dd></div>
+                <div><dt>Forma de pagamento</dt><dd id="conclForma"></dd></div>
+                <div><dt>Valor recebido</dt><dd id="conclRecebido"></dd></div>
+                <div class="conclusao__troco"><dt>Troco</dt><dd id="conclTroco"></dd></div>
+            </dl>
+
+            <div class="conclusao__itens">
+                <table class="itens itens--resumo" aria-label="Resumo dos itens">
+                    <thead><tr><th>Produto</th><th class="c-num">Qtd.</th><th class="c-num">Subtotal</th></tr></thead>
+                    <tbody id="conclItens"></tbody>
+                </table>
+            </div>
+
+            <div class="conclusao__acoes">
+                <button type="button" id="botaoImprimir" class="botao botao--secundario botao--grande">Imprimir comprovante</button>
+                <button type="button" id="botaoNovaVenda" class="botao botao--primario botao--grande">Nova venda</button>
+            </div>
+            <p id="avisoImpressao" class="conclusao__aviso" hidden></p>
+        </section>
+    </main>
+
+    <!-- ===================== PAGAMENTO ===================== -->
+    <dialog id="dialogoPagamento" class="dialogo" aria-labelledby="tituloPagamento">
+        <form method="dialog" id="formPagamento" class="dialogo__corpo" novalidate>
+            <h2 id="tituloPagamento">Pagamento</h2>
+
+            <div class="pag__total">
+                <span>Total da venda</span>
+                <strong id="pagTotal">R$ 0,00</strong>
+            </div>
+            <p class="pag__cliente" id="pagCliente"></p>
+
+            <fieldset class="pag__formas">
+                <legend>Forma de pagamento (somente uma)</legend>
+                <label><input type="radio" name="forma" value="DINHEIRO"> <span>Dinheiro</span></label>
+                <label><input type="radio" name="forma" value="PIX"> <span>Pix</span></label>
+                <label><input type="radio" name="forma" value="CREDITO"> <span>Crédito</span></label>
+                <label><input type="radio" name="forma" value="DEBITO"> <span>Débito</span></label>
+                <label><input type="radio" name="forma" value="VALE_REFEICAO"> <span>Vale-refeição</span></label>
+            </fieldset>
+
+            <div id="blocoDinheiro" class="pag__dinheiro" hidden>
+                <label for="campoRecebido">Valor recebido em dinheiro</label>
+                <input id="campoRecebido" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off">
+                <div class="pag__rapidos" id="valoresRapidos"></div>
+            </div>
+
+            <dl class="pag__resumo">
+                <div><dt>Valor a pagar</dt><dd id="pagAPagar">R$ 0,00</dd></div>
+                <div><dt>Valor recebido</dt><dd id="pagRecebido">—</dd></div>
+                <div><dt id="pagRotuloRestante">Valor restante</dt><dd id="pagRestante">—</dd></div>
+                <div class="pag__troco"><dt>Troco</dt><dd id="pagTroco">R$ 0,00</dd></div>
+            </dl>
+
+            <p id="pagErro" class="dialogo__erro" role="alert" hidden></p>
+
+            <div class="dialogo__acoes">
+                <button type="button" id="pagVoltar" class="botao botao--secundario">Voltar à venda</button>
+                <button type="submit" id="pagConfirmar" class="botao botao--primario" disabled>Confirmar venda</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ===================== CONFIRMAR CANCELAMENTO ===================== -->
+    <dialog id="dialogoCancelar" class="dialogo dialogo--pequeno" aria-labelledby="tituloCancelar">
+        <div class="dialogo__corpo">
+            <h2 id="tituloCancelar">Cancelar venda em andamento?</h2>
+            <p>Os produtos, quantidades, cliente e pagamento desta venda serão descartados. O estoque não é alterado, pois a venda ainda não foi finalizada.</p>
+            <div class="dialogo__acoes">
+                <button type="button" id="cancelarNao" class="botao botao--secundario">Continuar venda</button>
+                <button type="button" id="cancelarSim" class="botao botao--perigo">Cancelar venda</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===================== COMPROVANTE (impressão) ===================== -->
+    <section id="comprovante" class="comprovante" aria-hidden="true"></section>
+
+    <script src="caixa.js"></script>
+</body>
+</html>

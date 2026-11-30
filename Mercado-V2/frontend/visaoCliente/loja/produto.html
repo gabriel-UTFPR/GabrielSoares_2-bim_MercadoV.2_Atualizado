@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script src="../../compartilhado/base.js"></script>
+    <script src="../../compartilhado/tema.js"></script>
+    <script src="../../compartilhado/avatar.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto - Mercado V.2</title>
+    <link rel="stylesheet" href="loja.css">
+    <link rel="stylesheet" href="produto.css">
+    <link rel="stylesheet" href="../../compartilhado/tema.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho__conteudo">
+            <a class="logo" href="loja.html" aria-label="Mercado V.2 - página inicial">
+                <span class="logo__marca">Mercado</span><span class="logo__versao">V.2</span>
+            </a>
+            <a class="produto-voltar" href="loja.html">&#8249; Voltar à loja</a>
+            <div class="acoes">
+                <a id="linkConta" class="acoes__botao" href="../minhaConta/conta.html" hidden>
+                    <span id="avatarCabecalho" class="avatar" style="--avatar-tam: 28px"></span>
+                    <span id="textoPerfil" class="acoes__texto"></span>
+                </a>
+                <a id="linkEntrar" class="acoes__botao" href="../../login/login.html">
+                    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+                    <span class="acoes__texto">Entrar</span>
+                </a>
+                <a id="linkCarrinho" class="acoes__botao" href="loja.html?carrinho=1" aria-label="Abrir carrinho na loja">
+                    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle>
+                        <path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"></path>
+                    </svg>
+                    <span id="contadorCarrinho" class="contador" aria-live="polite">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="principal produto-pagina">
+        <nav id="migalhas" class="migalhas" aria-label="Você está em" hidden></nav>
+        <div id="aviso" class="aviso" role="alert" hidden></div>
+        <p id="carregando" class="catalogo__mensagem">Carregando produto...</p>
+
+        <article id="produto" class="produto-detalhe" hidden>
+            <div class="produto-detalhe__midia">
+                <button type="button" id="botaoAmpliar" class="produto-detalhe__imagem-botao" aria-label="Ampliar imagem do produto">
+                    <img id="imagemProduto" alt="" class="produto-detalhe__imagem">
+                    <span class="produto-detalhe__lupa" aria-hidden="true">🔍 Ampliar</span>
+                </button>
+            </div>
+
+            <div class="produto-detalhe__info">
+                <h1 id="nomeProduto" class="produto-detalhe__nome"></h1>
+                <p class="produto-detalhe__preco"><span id="precoProduto"></span><small id="precoUnidade"></small></p>
+                <p id="estoqueProduto" class="produto-detalhe__estoque"></p>
+
+                <div class="produto-detalhe__comprar" id="blocoCompra">
+                    <label for="campoQuantidade" class="produto-detalhe__rotulo">Quantidade</label>
+                    <div class="quantidade">
+                        <button type="button" id="quantidadeMenos" class="quantidade__botao" aria-label="Diminuir quantidade">−</button>
+                        <input type="text" id="campoQuantidade" class="quantidade__campo" autocomplete="off">
+                        <button type="button" id="quantidadeMais" class="quantidade__botao" aria-label="Aumentar quantidade">+</button>
+                        <span id="rotuloUnidade" class="quantidade__unidade"></span>
+                    </div>
+                    <button type="button" id="botaoAdicionar" class="botao botao--primario botao--largo">Adicionar ao carrinho</button>
+                    <p id="situacaoCarrinho" class="produto-detalhe__carrinho" aria-live="polite" hidden></p>
+                </div>
+
+                <dl class="produto-detalhe__ficha">
+                    <div><dt>Categoria</dt><dd id="fichaCategoria">—</dd></div>
+                    <div><dt>Unidade de medida</dt><dd id="fichaUnidade">—</dd></div>
+                    <div><dt>Fornecedor</dt><dd id="fichaFornecedor">—</dd></div>
+                    <div><dt>Código</dt><dd id="fichaCodigo">—</dd></div>
+                </dl>
+
+                <section class="produto-detalhe__bloco">
+                    <h2>Descrição</h2>
+                    <p id="descricaoProduto"></p>
+                </section>
+
+                <section class="produto-detalhe__bloco">
+                    <h2>Entrega e frete</h2>
+                    <p>O frete é calculado pelo CEP de entrega na finalização da compra, depois que você escolhe os produtos no carrinho e informa o endereço. É necessário estar conectado à sua conta para concluir o pedido.</p>
+                </section>
+            </div>
+        </article>
+
+        <section id="relacionados" class="relacionados" aria-label="Produtos relacionados" hidden>
+            <h2 class="secao__titulo">Produtos relacionados</h2>
+            <div class="relacionados__area">
+                <button type="button" id="relAnterior" class="carrossel__seta carrossel__seta--anterior" aria-label="Produtos anteriores">&#8249;</button>
+                <ul id="relTrilha" class="relacionados__trilha" tabindex="0" aria-label="Lista de produtos relacionados"></ul>
+                <button type="button" id="relProximo" class="carrossel__seta carrossel__seta--proximo" aria-label="Próximos produtos">&#8250;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape"><p>Mercado V.2</p></footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Visualização ampliada da imagem -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden>
+        <div class="lightbox__barra">
+            <button type="button" id="zoomMenos" class="lightbox__botao" aria-label="Reduzir">−</button>
+            <button type="button" id="zoomMais" class="lightbox__botao" aria-label="Ampliar">+</button>
+            <button type="button" id="zoomFechar" class="lightbox__botao" aria-label="Fechar">&times;</button>
+        </div>
+        <div id="lightboxPalco" class="lightbox__palco"><img id="lightboxImagem" alt="" class="lightbox__imagem"></div>
+    </div>
+
+    <script src="produto.js"></script>
+</body>
+</html>

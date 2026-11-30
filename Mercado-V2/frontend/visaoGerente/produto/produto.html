@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    
+    <script src="../../compartilhado/base.js"></script>
+    <script src="../../compartilhado/tema.js"></script>
+    <script src="../../compartilhado/tabela.js"></script>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Produto</title>
+    <link rel="stylesheet" href="produto.css">
+    <link rel="stylesheet" href="../../compartilhado/tema.css">
+</head>
+
+<body onload="inicializar()">
+    <header>
+        <a class="logo-mercado" href="../menu/menu.html" aria-label="Voltar ao menu dos CRUDs">
+            <span class="logo-mercado__marca">Mercado</span><span class="logo-mercado__versao">V.2</span>
+        </a>
+        <h1>Cadastro de Produtos</h1>
+        <p>Gerencie o estoque de produtos do sistema.</p>
+    </header>
+
+    <main class="container-master">
+        <div class="conteudo-principal">
+            <section class="form-esquerda">
+                <h2>Dados do Produto</h2>
+                
+                <label for="inputId_produto">Código de barras</label>
+                <div class="linha-id">
+                    <input type="text" name="inputId_produto" id="inputId_produto" placeholder="Ex: 7891000100103" inputmode="numeric" maxlength="18" autocomplete="off">
+                    <input type="button" value="Procure" id="btProcure" onclick="procure()">
+                    <input type="button" value="Inserir" id="btInserir" onclick="inserir()" style="display:none;">
+                    <input type="button" value="Alterar" id="btAlterar" onclick="alterar()" style="display:none;">
+                    <input type="button" value="Excluir" id="btExcluir" onclick="excluir()" style="display:none;">
+                </div>
+
+                <label for="inputNome">Nome do Produto</label>
+                <input type="text" name="inputNome" id="inputNome" maxlength="100">
+
+                <label for="inputDescricao">Descrição (informações adicionais)</label>
+                <textarea name="inputDescricao" id="inputDescricao" rows="3" placeholder="Ingredientes, marca, observações… (opcional)"></textarea>
+
+                <label for="selectId_categoria">Categoria</label>
+                <select name="selectId_categoria" id="selectId_categoria" disabled>
+                    <option value="">Carregando...</option>
+                </select>
+                
+                <label for="selectId_unidade_medida">Unidade de Medida</label>
+                <select name="selectId_unidade_medida" id="selectId_unidade_medida" disabled>
+                    <option value="">Carregando...</option>
+                </select>
+                
+                <label for="selectId_Fornecedor">Fornecedor</label>
+                <select name="selectId_Fornecedor" id="selectId_Fornecedor" disabled>
+                    <option value="">Carregando...</option>
+                </select>
+                
+                <label for="inputQuantidade_estoque_produto">Quantidade em Estoque</label>
+                <input type="number" name="inputQuantidade_estoque_produto" id="inputQuantidade_estoque_produto" min="0" step="0.001">
+                
+                <div id="areaReposicaoEstoque" class="area-reposicao-estoque" hidden>
+                    <h3>Reposição de estoque</h3>
+                    <p>Informe a quantidade que será adicionada ao estoque atual.</p>
+                    <label for="inputQuantidadeReposicao">Quantidade a repor</label>
+                    <input type="number" id="inputQuantidadeReposicao" min="0.001" step="0.001" placeholder="Ex: 10 ou 1,5">
+                    <button type="button" id="btReporEstoque" onclick="reporEstoque()">Repor estoque</button>
+                </div>
+
+                <label for="inputPreco_unitario_produto">Preço Unitário (R$)</label>
+                <input type="number" step="0.01" name="inputPreco_unitario_produto" id="inputPreco_unitario_produto">
+
+                <div id="divAviso">Informe o código e clique em Procure</div>
+
+                <div class="botoes-acao">
+                    <input type="button" value="Salvar" id="btSalvar" onclick="salvar()" style="display:none;">
+                    <input type="button" value="Cancelar" id="btCancelar" onclick="cancelarOperacao()" style="display:none;">
+                </div>
+            </section>
+
+            <aside class="form-direita">
+                <h2>Imagem do Produto</h2>
+                <p class="instrucao-imagem">(Clique na imagem para alterar)</p>
+                <div class="img-container">
+                    <img id="imgProduto" src="../../../imagens_produtos/silhueta.jpg" alt="Imagem do Produto" onclick="acionarUpload()">
+                    <input type="file" id="inputImagem" accept="image/*" style="display: none;" onchange="previewImagem()">
+                </div>
+            </aside>
+        </div>
+
+        <section class="lista-filmes">
+            <div id="outputSaida">Carregando...</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sistema CRUD Produtos - Gabriel S. M32 - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="./produto.js"></script>
+</body>
+
+</html>
